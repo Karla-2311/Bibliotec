@@ -40,7 +40,7 @@ public class Usuario {
     @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    // Genera getters y setters para todos los campos
+    // getters y setters
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
