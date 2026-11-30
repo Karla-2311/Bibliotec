@@ -2,6 +2,7 @@ package com.Bibliotec.Bibliotec.controller;
 
 import java.util.Map;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.Bibliotec.Bibliotec.dto.AuthResponse;
 import com.Bibliotec.Bibliotec.dto.LoginRequest;
+import com.Bibliotec.Bibliotec.dto.RegistroRequest;
 import com.Bibliotec.Bibliotec.service.AuthService;
 
 import jakarta.validation.Valid;
@@ -37,4 +39,9 @@ public class AuthController {
         return Map.of("email", auth.getName(),
                       "rol", auth.getAuthorities().toString());
     }
+
+    @PostMapping("/registro")
+public ResponseEntity<AuthResponse> registro(@Valid @RequestBody RegistroRequest request) {
+    return ResponseEntity.status(HttpStatus.CREATED).body(authService.registro(request));
+}
 }
