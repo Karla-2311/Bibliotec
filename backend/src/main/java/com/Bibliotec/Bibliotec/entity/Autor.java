@@ -21,7 +21,6 @@ public class Autor {
     @Column(length = 60)
     private String nacionalidad;
 
-    // getters y setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 

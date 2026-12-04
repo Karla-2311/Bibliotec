@@ -15,5 +15,5 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     boolean existsByEmail(String email);
 
     @Query("SELECT u FROM Usuario u JOIN FETCH u.rol WHERE u.email = :email")
-Optional<Usuario> findByEmailConRol(@Param("email") String email);
+    Optional<Usuario> findByEmailConRol(@Param("email") String email);
 }
