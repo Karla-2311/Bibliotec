@@ -16,6 +16,8 @@ public interface PrestamoRepository extends JpaRepository<Prestamo, Long> {
 
     boolean existsByLibroId(Long libroId);
 
+    boolean existsByUsuarioId(Long usuarioId);
+
     boolean existsByUsuarioIdAndLibroIdAndEstadoIn(Long usuarioId, Long libroId, Collection<String> estados);
 
     long countByUsuarioIdAndEstadoIn(Long usuarioId, Collection<String> estados);
