@@ -3,6 +3,7 @@ import ProtectedRoute from './components/ProtectedRoute'
 import Layout from './components/Layout'
 import Login from './pages/Login'
 import Home from './pages/Home'
+import Libros from './pages/Libros'
 import Perfil from './pages/Perfil'
 import EnConstruccion from './pages/EnConstruccion'
 import NoAutorizado from './pages/NoAutorizado'
@@ -13,11 +14,10 @@ export default function App() {
       <Route path="/login" element={<Login />} />
       <Route path="/no-autorizado" element={<NoAutorizado />} />
 
-      {/* Cualquier usuario con sesión, dentro del layout con navbar y sidebar */}
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
-          <Route path="/libros" element={<EnConstruccion titulo="Libros" />} />
+          <Route path="/libros" element={<Libros />} />
           <Route path="/perfil" element={<Perfil />} />
 
           <Route element={<ProtectedRoute roles={['ADMIN', 'BIBLIOTECARIO']} />}>
