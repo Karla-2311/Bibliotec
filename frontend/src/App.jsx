@@ -6,8 +6,8 @@ import Home from './pages/Home'
 import Libros from './pages/Libros'
 import Prestamos from './pages/Prestamos'
 import MisPrestamos from './pages/MisPrestamos'
+import Usuarios from './pages/Usuarios'
 import Perfil from './pages/Perfil'
-import EnConstruccion from './pages/EnConstruccion'
 import NoAutorizado from './pages/NoAutorizado'
 
 export default function App() {
@@ -31,7 +31,7 @@ export default function App() {
           </Route>
 
           <Route element={<ProtectedRoute roles={['ADMIN']} />}>
-            <Route path="/usuarios" element={<EnConstruccion titulo="Usuarios" />} />
+            <Route path="/usuarios" element={<Usuarios />} />
           </Route>
         </Route>
       </Route>
