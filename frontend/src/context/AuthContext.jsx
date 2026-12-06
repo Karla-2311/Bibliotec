@@ -30,8 +30,15 @@ export function AuthProvider({ children }) {
     setUsuario(null)
   }
 
+  // Para refrescar datos del navbar (por ejemplo, tras editar el perfil)
+  const actualizarUsuario = (cambios) => {
+    const nuevo = { ...usuario, ...cambios }
+    localStorage.setItem('usuario', JSON.stringify(nuevo))
+    setUsuario(nuevo)
+  }
+
   return (
-    <AuthContext.Provider value={{ usuario, login, logout }}>
+    <AuthContext.Provider value={{ usuario, login, logout, actualizarUsuario }}>
       {children}
     </AuthContext.Provider>
   )
