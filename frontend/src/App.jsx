@@ -4,6 +4,8 @@ import Layout from './components/Layout'
 import Login from './pages/Login'
 import Home from './pages/Home'
 import Libros from './pages/Libros'
+import Prestamos from './pages/Prestamos'
+import MisPrestamos from './pages/MisPrestamos'
 import Perfil from './pages/Perfil'
 import EnConstruccion from './pages/EnConstruccion'
 import NoAutorizado from './pages/NoAutorizado'
@@ -21,11 +23,11 @@ export default function App() {
           <Route path="/perfil" element={<Perfil />} />
 
           <Route element={<ProtectedRoute roles={['ADMIN', 'BIBLIOTECARIO']} />}>
-            <Route path="/prestamos" element={<EnConstruccion titulo="Préstamos" />} />
+            <Route path="/prestamos" element={<Prestamos />} />
           </Route>
 
           <Route element={<ProtectedRoute roles={['LECTOR']} />}>
-            <Route path="/mis-prestamos" element={<EnConstruccion titulo="Mis préstamos" />} />
+            <Route path="/mis-prestamos" element={<MisPrestamos />} />
           </Route>
 
           <Route element={<ProtectedRoute roles={['ADMIN']} />}>

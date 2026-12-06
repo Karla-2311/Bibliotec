@@ -1,7 +1,10 @@
 package com.Bibliotec.Bibliotec.controller;
 
 import java.time.LocalDate;
+import java.util.List;
 
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,9 +19,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.Bibliotec.Bibliotec.dto.LectorResponse;
 import com.Bibliotec.Bibliotec.dto.PageResponse;
 import com.Bibliotec.Bibliotec.dto.PrestamoRequest;
 import com.Bibliotec.Bibliotec.dto.PrestamoResponse;
+import com.Bibliotec.Bibliotec.repository.UsuarioRepository;
 import com.Bibliotec.Bibliotec.service.PrestamoService;
 
 import jakarta.validation.Valid;
@@ -28,9 +33,11 @@ import jakarta.validation.Valid;
 public class PrestamoController {
 
     private final PrestamoService prestamoService;
+    private final UsuarioRepository usuarioRepository;
 
-    public PrestamoController(PrestamoService prestamoService) {
+    public PrestamoController(PrestamoService prestamoService, UsuarioRepository usuarioRepository) {
         this.prestamoService = prestamoService;
+        this.usuarioRepository = usuarioRepository;
     }
 
     // ADMIN y BIBLIOTECARIO: todos los préstamos, con filtros
@@ -58,6 +65,22 @@ public class PrestamoController {
             @RequestParam(defaultValue = "fechaPrestamo") String sortBy,
             @RequestParam(defaultValue = "desc") String dir) {
         return prestamoService.misPrestamos(auth.getName(), estado, page, size, sortBy, dir);
+    }
+
+    // Lectores activos para elegir a quién se le presta un libro (máx. 10 resultados)
+    @GetMapping("/lectores")
+    @PreAuthorize("hasAnyRole('ADMIN','BIBLIOTECARIO')")
+    public List<LectorResponse> lectores(@RequestParam(required = false) String busqueda) {
+        String patron = (busqueda == null || busqueda.isBlank())
+                ? null
+                : "%" + busqueda.trim().toLowerCase() + "%";
+
+        return usuarioRepository
+                .buscar(patron, "LECTOR", true, PageRequest.of(0, 10, Sort.by("nombre")))
+                .getContent()
+                .stream()
+                .map(u -> new LectorResponse(u.getId(), u.getNombre(), u.getEmail()))
+                .toList();
     }
 
     @PostMapping
