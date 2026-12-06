@@ -1,0 +1,43 @@
+:root {
+  --bt-azul: #1F3A5F;
+  --bt-dorado: #C9A227;
+  --bt-crema: #FAF6EC;
+  --bt-texto: #2B2B2B;
+  --bt-verde: #3A9D6E;
+  --bt-rojo: #D64545;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bt-crema);
+  color: var(--bt-texto);
+}
+
+.bg-biblio { background-color: var(--bt-azul); }
+.text-biblio { color: var(--bt-azul); }
+
+.btn-biblio {
+  background-color: var(--bt-dorado);
+  border-color: var(--bt-dorado);
+  color: var(--bt-azul);
+  font-weight: 600;
+}
+.btn-biblio:hover,
+.btn-biblio:focus,
+.btn-biblio:active {
+  background-color: #b08f1f !important;
+  border-color: #b08f1f !important;
+  color: #fff !important;
+}
+
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.login-card {
+  width: 100%;
+  max-width: 420px;
+}
