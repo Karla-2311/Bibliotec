@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { Navigate, useNavigate, Link } from 'react-router-dom'
 import { Alert, Button, Card, Form, Spinner } from 'react-bootstrap'
 import { useAuth } from '../context/AuthContext'
 import { erroresDeCampos, mensajeDeError } from '../api/axios'
@@ -109,6 +109,11 @@ export default function Login() {
             </Button>
           </Form>
         </Card.Body>
+        <div className="text-center small mt-3">
+  <Link to="/recuperar">¿Olvidaste tu contraseña?</Link>
+  <br />
+  ¿No tienes cuenta? <Link to="/registro">Regístrate</Link>
+</div>
       </Card>
     </div>
   )

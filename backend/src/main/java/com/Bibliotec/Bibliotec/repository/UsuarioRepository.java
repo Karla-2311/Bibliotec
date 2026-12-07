@@ -21,6 +21,10 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     @Query("SELECT u FROM Usuario u JOIN FETCH u.rol WHERE u.email = :email")
     Optional<Usuario> findByEmailConRol(@Param("email") String email);
 
+    // Nombre del rol si el usuario existe y está ACTIVO; vacío en caso contrario
+    @Query("SELECT r.nombre FROM Usuario u JOIN u.rol r WHERE u.email = :email AND u.activo = true")
+    Optional<String> rolDeUsuarioActivo(@Param("email") String email);
+
     @Query(value = """
             SELECT u FROM Usuario u
             JOIN FETCH u.rol r

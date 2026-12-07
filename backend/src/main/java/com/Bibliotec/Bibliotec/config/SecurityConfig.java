@@ -19,6 +19,8 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import com.Bibliotec.Bibliotec.repository.TokenInvalidadoRepository;
+import com.Bibliotec.Bibliotec.repository.UsuarioRepository;
 import com.Bibliotec.Bibliotec.security.JwtAuthFilter;
 import com.Bibliotec.Bibliotec.security.JwtService;
 
@@ -27,12 +29,18 @@ import com.Bibliotec.Bibliotec.security.JwtService;
 public class SecurityConfig {
 
     private final JwtService jwtService;
+    private final TokenInvalidadoRepository tokenInvalidadoRepository;
+    private final UsuarioRepository usuarioRepository;
 
     @Value("${app.cors.allowed-origin}")
     private String allowedOrigin;
 
-    public SecurityConfig(JwtService jwtService) {
+    public SecurityConfig(JwtService jwtService,
+                          TokenInvalidadoRepository tokenInvalidadoRepository,
+                          UsuarioRepository usuarioRepository) {
         this.jwtService = jwtService;
+        this.tokenInvalidadoRepository = tokenInvalidadoRepository;
+        this.usuarioRepository = usuarioRepository;
     }
 
     @Bean
@@ -58,7 +66,9 @@ public class SecurityConfig {
                     response.setContentType("application/json;charset=UTF-8");
                     response.getWriter().write("{\"status\":403,\"mensaje\":\"No tienes permiso para esta acción\"}");
                 }))
-            .addFilterBefore(new JwtAuthFilter(jwtService), UsernamePasswordAuthenticationFilter.class);
+            .addFilterBefore(
+                new JwtAuthFilter(jwtService, tokenInvalidadoRepository, usuarioRepository),
+                UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }
