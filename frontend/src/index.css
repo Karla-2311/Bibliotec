@@ -1,7 +1,7 @@
 :root {
-  --bt-azul: #1F3A5F;
+  --bt-azul: #78267b;
   --bt-dorado: #C9A227;
-  --bt-crema: #FAF6EC;
+  --bt-crema: #f1e2f6;
   --bt-texto: #2B2B2B;
   --bt-verde: #3A9D6E;
   --bt-rojo: #D64545;
@@ -99,4 +99,73 @@ body {
   font-weight: 700;
   flex-shrink: 0;
   user-select: none;
+}
+/* ---------- Pantallas de acceso (login, registro...) ---------- */
+:root {
+  --bt-morado: #8657af;
+  --bt-morado-oscuro: #6e3a9f;
+}
+
+.auth-split {
+  min-height: 100vh;
+  display: flex;
+}
+
+.auth-form-side {
+  flex: 1 1 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  background: #fff;
+}
+
+.auth-form-box {
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-brand-side {
+  flex: 1 1 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: #fff;
+  text-align: center;
+  background: linear-gradient(145deg, var(--bt-morado), var(--bt-morado-oscuro));
+}
+
+.auth-brand-content { max-width: 420px; }
+
+.auth-logo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 150px;
+  min-height: 150px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  background: #fff;
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.auth-logo-badge img { width: 130px; max-width: 100%; height: auto; }
+
+.auth-lema-linea {
+  width: 64px;
+  height: 4px;
+  margin: 1rem auto;
+  border-radius: 2px;
+  background: var(--bt-dorado);
+}
+
+/* Celular y tablet pequeña: el panel morado pasa arriba, más compacto */
+@media (max-width: 767.98px) {
+  .auth-split { flex-direction: column-reverse; }
+  .auth-form-side { flex: 1 0 auto; align-items: flex-start; }
+  .auth-brand-side { flex: 0 0 auto; padding: 1.25rem; }
+  .auth-logo-badge { min-width: 80px; min-height: 80px; margin-bottom: 0.5rem; padding: 0.5rem; }
+  .auth-logo-badge img { width: 64px; }
+  .auth-lema, .auth-lema-linea { display: none; }
 }
