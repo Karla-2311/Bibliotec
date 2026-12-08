@@ -32,7 +32,6 @@ Proyecto final individual full stack.
 | Ver mis préstamos | ✖ | ✖ | ✔ |
 | Gestionar usuarios | ✔ | ✖ | ✖ |
 
-> Ajustar esta tabla si algún permiso difiere del comportamiento real.
 
 ## Usuarios de prueba
 
@@ -50,8 +49,7 @@ Las contraseñas se guardan con hash (BCrypt); nunca en texto plano.
 
 Relación **N:M** entre libros y autores (tabla intermedia). Un usuario puede tener muchos préstamos; un préstamo pertenece a un usuario y a un libro.
 Tablas de seguridad: `password_reset_tokens` (tokens de recuperación guardados como hash) y `tokens_invalidados` (tokens JWT cerrados con logout).
-
-_PEGAR_AQUI_DIAGRAMA_ER_ (imagen en `docs/er.png`)
+Diagrama er
 
 ## Decisiones de seguridad y calidad
 
@@ -114,8 +112,7 @@ La colección no guarda tokens ni secretos: el token se obtiene al hacer login y
    Sin salida SMTP no se puede entregar correo, ni directo ni mediante relay. El código ya está preparado (`EmailService` con `JavaMailSender`): al habilitar el servidor de correo y publicar SPF/DKIM del dominio, funcionaría sin cambios.
    Mientras tanto, el flujo de recuperación de contraseña **funciona completo**: el enlace de restablecimiento se escribe en el log del servidor (`app.mail.log-links=true`, solo para demostración).
 2. **WhatsApp**: usa el *sandbox* de Infobip (cuenta de prueba), que solo envía a números verificados que antes escribieron al número del sandbox. El SMS funciona con la misma limitación de la cuenta de prueba.
-3. _Añadir aquí cualquier otro punto que quede sin terminar._
 
 ## Autoría
 
-Proyecto individual desarrollado por Karla.
+Proyecto desarrollado por Antonio Vázquez Karla Guadalupe 
