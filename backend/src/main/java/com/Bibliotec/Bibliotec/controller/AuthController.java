@@ -18,6 +18,7 @@ import com.Bibliotec.Bibliotec.dto.RecuperarRequest;
 import com.Bibliotec.Bibliotec.dto.RegistroRequest;
 import com.Bibliotec.Bibliotec.dto.RestablecerRequest;
 import com.Bibliotec.Bibliotec.service.AuthService;
+import com.Bibliotec.Bibliotec.service.NotificacionService;
 import com.Bibliotec.Bibliotec.service.RecuperacionService;
 import com.Bibliotec.Bibliotec.service.SesionService;
 
@@ -30,13 +31,16 @@ public class AuthController {
     private final AuthService authService;
     private final SesionService sesionService;
     private final RecuperacionService recuperacionService;
+    private final NotificacionService notificacionService;
 
     public AuthController(AuthService authService,
                           SesionService sesionService,
-                          RecuperacionService recuperacionService) {
+                          RecuperacionService recuperacionService,
+                          NotificacionService notificacionService) {
         this.authService = authService;
         this.sesionService = sesionService;
         this.recuperacionService = recuperacionService;
+        this.notificacionService = notificacionService;
     }
 
     @PostMapping("/login")
@@ -46,7 +50,10 @@ public class AuthController {
 
     @PostMapping("/registro")
     public ResponseEntity<AuthResponse> registro(@Valid @RequestBody RegistroRequest request) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(authService.registro(request));
+        AuthResponse respuesta = authService.registro(request);
+        // Solo llega aquí si el registro fue exitoso (si el correo existe, ya lanzó el 409)
+        notificacionService.bienvenida(request.nombre(), request.telefono());
+        return ResponseEntity.status(HttpStatus.CREATED).body(respuesta);
     }
 
     // Endpoint de prueba: solo responde si mandas un token válido
