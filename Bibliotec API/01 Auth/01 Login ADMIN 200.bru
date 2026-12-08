@@ -1,0 +1,38 @@
+meta {
+  name: 01 Login ADMIN 200
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "admin@bibliotec.com",
+    "password": "Biblio123*"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  const t = res.body.token || res.body.accessToken || res.body.jwt;
+  bru.setVar("token", t);
+}
+
+tests {
+  test("devuelve un JWT", function () {
+    const t = res.body.token || res.body.accessToken || res.body.jwt;
+    expect(t).to.be.a("string");
+    expect(t.split(".").length).to.equal(3);
+  });
+}
+
+docs {
+  Credenciales de la semilla V2. El token se guarda en la variable `token` (solo en memoria, nunca en el repo).
+}

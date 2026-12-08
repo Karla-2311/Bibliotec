@@ -1,0 +1,14 @@
+meta {
+  name: 02 Listar libros sin token 401
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/libros?page=0&size=5
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 401
+}

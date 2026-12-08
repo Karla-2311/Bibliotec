@@ -1,0 +1,18 @@
+meta {
+  name: 01 Listar usuarios ADMIN 200
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/usuarios?page=0&size=5
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 200
+}

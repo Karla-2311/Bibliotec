@@ -1,0 +1,35 @@
+meta {
+  name: 03 Crear libro como LECTOR 403
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/libros
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenLector}}
+}
+
+body:json {
+  {
+    "titulo": "Libro no permitido",
+    "isbn": "9780000000001",
+    "categoria": "Prueba",
+    "anio": 2020,
+    "ejemplaresTotales": 1,
+    "autoresIds": [
+      1
+    ]
+  }
+}
+
+assert {
+  res.status: eq 403
+}
+
+docs {
+  Un LECTOR no puede crear libros: autorizacion por rol.
+}

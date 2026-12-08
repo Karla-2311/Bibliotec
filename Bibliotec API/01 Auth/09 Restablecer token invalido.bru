@@ -1,0 +1,25 @@
+meta {
+  name: 09 Restablecer token invalido
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/auth/restablecer
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "token": "token-falso-123",
+    "password": "NuevaClave123*"
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Un token inexistente, vencido o ya usado debe rechazarse. Si tu API responde 401 o 422, ajusta el assert.
+}

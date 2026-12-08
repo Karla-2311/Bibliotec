@@ -1,0 +1,22 @@
+meta {
+  name: 02 Me con token invalidado 401
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/auth/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 401
+}
+
+docs {
+  El mismo token ya no sirve despues del logout, aunque no haya expirado.
+}

@@ -1,0 +1,25 @@
+meta {
+  name: 04 Login validacion 400
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "",
+    "password": ""
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Validacion en el servidor (Bean Validation): campos vacios -> 400.
+}

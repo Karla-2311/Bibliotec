@@ -1,0 +1,22 @@
+meta {
+  name: 02 Listar usuarios LECTOR 403
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/usuarios?page=0&size=5
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenLector}}
+}
+
+assert {
+  res.status: eq 403
+}
+
+docs {
+  La gestion de usuarios es solo para ADMIN.
+}

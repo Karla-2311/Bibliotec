@@ -1,0 +1,31 @@
+meta {
+  name: 04 Crear libro validacion 400
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/libros
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "titulo": "",
+    "isbn": "",
+    "ejemplaresTotales": -1,
+    "autoresIds": []
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Titulo vacio, ISBN vacio, ejemplares negativos y sin autores -> 400.
+}

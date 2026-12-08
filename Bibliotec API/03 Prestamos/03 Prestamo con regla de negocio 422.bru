@@ -1,0 +1,31 @@
+meta {
+  name: 03 Prestamo con regla de negocio 422
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/prestamos
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "usuarioId": 3,
+    "libroId": 1
+  }
+}
+
+assert {
+  res.status: eq 422
+}
+
+docs {
+  AJUSTAR antes de entregar: usa un usuarioId y libroId que incumplan la regla de tu API
+  (por ejemplo, libro sin ejemplares disponibles o lector con prestamo vencido).
+  Si tu API responde 409 o 400 para esa regla, cambia el assert.
+}

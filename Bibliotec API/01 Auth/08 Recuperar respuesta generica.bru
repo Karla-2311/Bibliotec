@@ -1,0 +1,24 @@
+meta {
+  name: 08 Recuperar respuesta generica
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/auth/recuperar
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "no-existe@bibliotec.com"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Misma respuesta exista o no el correo (evita enumerar usuarios). Si tu API responde 202 o 204, cambia el assert.
+}

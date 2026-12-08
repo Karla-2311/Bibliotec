@@ -1,0 +1,14 @@
+meta {
+  name: 07 Me sin token 401
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/auth/me
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 401
+}

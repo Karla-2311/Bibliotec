@@ -1,0 +1,21 @@
+meta {
+  name: 03 Login contrasena incorrecta 401
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "admin@bibliotec.com",
+    "password": "ContrasenaMala1*"
+  }
+}
+
+assert {
+  res.status: eq 401
+}

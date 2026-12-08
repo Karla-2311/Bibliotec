@@ -1,0 +1,24 @@
+meta {
+  name: 06 Me con token 200
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/auth/me
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("rol ADMIN", function () {
+    expect(res.body.rol).to.equal("ADMIN");
+  });
+}

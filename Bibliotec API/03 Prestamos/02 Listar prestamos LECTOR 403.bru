@@ -1,0 +1,22 @@
+meta {
+  name: 02 Listar prestamos LECTOR 403
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/prestamos?page=0&size=5
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenLector}}
+}
+
+assert {
+  res.status: eq 403
+}
+
+docs {
+  El listado general es solo para ADMIN y BIBLIOTECARIO. El LECTOR usa su propia vista.
+}

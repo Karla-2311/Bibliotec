@@ -1,0 +1,27 @@
+meta {
+  name: 05 Registro validacion 400
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/auth/registro
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nombre": "",
+    "email": "no-es-un-correo",
+    "telefono": "abc",
+    "password": "123"
+  }
+}
+
+assert {
+  res.status: eq 400
+}
+
+docs {
+  Nombre vacio, correo invalido, telefono invalido y contrasena debil -> 400.
+}

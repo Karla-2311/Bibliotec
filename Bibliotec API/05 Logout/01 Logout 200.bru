@@ -1,0 +1,22 @@
+meta {
+  name: 01 Logout 200
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/auth/logout
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+docs {
+  Invalida el token (se guarda su hash SHA-256 en la tabla tokens_invalidados). Si tu API responde 204, cambia el assert.
+}

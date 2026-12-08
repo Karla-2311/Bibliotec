@@ -1,0 +1,29 @@
+meta {
+  name: 01 Listar libros paginado 200
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/libros?page=0&size=5
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+tests {
+  test("paginacion en el servidor: no devuelve mas de 5", function () {
+    const items = res.body.content || res.body.items || res.body;
+    expect(items.length).to.be.at.most(5);
+  });
+}
+
+docs {
+  Paginacion del lado del servidor: el cliente pide pagina y tamano, el backend responde solo esa pagina.
+}
